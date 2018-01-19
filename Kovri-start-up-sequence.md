@@ -4,7 +4,7 @@ This document’s version is 0.1 Alpha. Created by CryptoVirus on Jan 19, 2018.
 
 In this guide I will present the Kovri boot sequence. That is, what happens when Kovri is launched from the command line with the command ./kovri [params].
 
-The guide goes into some detail, but is not a line-by-line representation of the boot sequence. If you are interested in the specific details, you should read the source code which is available here.
+The guide goes into some detail, but is not a line-by-line representation of the boot sequence. If you are interested in the specific details, you should read the source code which is available [here](https://github.com/monero-project/kovri).
 
 This list goes in the order of which Kovri boots up. Here we go.
 
@@ -43,6 +43,22 @@ TODO
 
 Then the thread builds tunnels, saves routers, manages leasesets and validates subscriptions on every iteration of the run method. It also publishes the router info to floodfill and builds exploratory tunnels to find more peers.
 After the thread has fully started, NetDb does the reseeding if it does not have enough routers to access. Reseeding is currently done from one of the below URLs at random:
+
+    const std::vector<std::string> m_Hosts = { 
+    "https://download.xxlspeed.com/",  // Requires SNI
+    "https://i2p.mooo.com/netDb/",
+    "https://i2pseed.creativecowpat.net:8443/",
+    "https://netdb.i2p2.no/",  // Requires SNI
+    "https://reseed.i2p-projekt.de/",
+    "https://reseed.onion.im/",
+    // Note: for "Let's Encrypt" certs,
+    // we currently require DST Root CA X3 (not ISRG Root X1)
+    "https://i2p-0.manas.ca:8443/",
+    "https://i2p.manas.ca:8443/",
+    "https://i2p.novg.net/",
+    "https://reseed.atomike.ninja/",  // Requires SNI
+    "https://reseed.memcpy.io/",  // Requires SNI
+    };
 
 
 ## Transports start
